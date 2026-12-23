@@ -208,6 +208,11 @@ em { font-style: italic; }
 	z-index: 0;
 }
 
+/* On narrow screens the film is cropped to a tall slice; lean right so the setting sun stays in it */
+@media (max-width: 760px) {
+	.hero-media { object-position: 66% 50%; }
+}
+
 /* Dark gradient scrim so white text stays legible over any footage */
 .hero-scrim {
 	position: absolute;
@@ -836,6 +841,28 @@ em { font-style: italic; }
 @media (max-width: 700px) {
 	.night-pair .pair-grid { grid-template-columns: 1fr; }
 	.night-pair .photo { min-height: 360px; }
+}
+
+/* A short looping film under a section's text */
+.film { margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
+.film video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	background-color: var(--ink);
+	border: 1px solid var(--rule);
+}
+.film figcaption {
+	margin-top: 1rem;
+	text-align: center;
+	font-family: var(--serif);
+	font-style: italic;
+	font-size: 0.95rem;
+	color: var(--ink-muted);
+}
+@media (max-width: 700px) {
+	.film video { aspect-ratio: 4 / 3; }
 }
 
 
@@ -1975,9 +2002,15 @@ em { font-style: italic; }
 					</p>
 				</div>
 				<div class="split-image">
-					<div class="photo tall" style="background-image:url('images/rooftop.jpg')" role="img" aria-label="Two spritzes on the rooftop parapet at sunset over the olive groves"></div>
+					<div class="photo tall" style="background-image:url('images/rooftop.jpg')" role="img" aria-label="The roof terrace in daylight, its stone paving running to the railing and the Adriatic beyond"></div>
 				</div>
 			</div>
+			<figure class="film">
+				<video muted loop playsinline preload="none" poster="images/rooftopcandlesposter.jpg" aria-label="Candles lit among the loungers on the roof terrace at dusk, the last light on the horizon">
+					<source src="images/rooftopcandles.mp4" type="video/mp4">
+				</video>
+				<figcaption>The terrace after sunset.</figcaption>
+			</figure>
 		</div>
 	</section>
 
@@ -2211,6 +2244,29 @@ em { font-style: italic; }
 			var ro = new ResizeObserver(fit);
 			for (var i = 0; i < frames.length; i++) ro.observe(frames[i]);
 		}
+	})();
+
+	/* Section films load and play only while they are on screen.
+	   Visitors who ask for reduced motion get the still picture and a play button. */
+	(function () {
+		var films = document.querySelectorAll('.film video');
+		if (!films.length) return;
+		function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+		if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			for (var i = 0; i < films.length; i++) films[i].controls = true;
+			return;
+		}
+		if (!('IntersectionObserver' in window)) {
+			for (var j = 0; j < films.length; j++) play(films[j]);
+			return;
+		}
+		var io = new IntersectionObserver(function (entries) {
+			for (var k = 0; k < entries.length; k++) {
+				if (entries[k].isIntersecting) play(entries[k].target);
+				else entries[k].target.pause();
+			}
+		}, { threshold: 0.2 });
+		for (var m = 0; m < films.length; m++) io.observe(films[m]);
 	})();
 	</script>
 </body>
