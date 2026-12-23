@@ -1,0 +1,88 @@
+# Aria Adriatica: weeks of 2027, Saturday to Saturday.
+#
+# THIS FILE IS PUBLIC. Never write a guest's name, or any note about a guest, here.
+#
+# One line per week:   arrival Saturday   price in euros   status
+# The status is one of:   open   hold   booked
+#
+# To mark a week as taken, change the last word on its line to booked and commit.
+# Use hold while a deposit is still on its way.
+# A line the page cannot read is shown as booked, never as available.
+# Weeks whose arrival day has passed drop off the page by themselves.
+
+
+# January
+2027-01-02   2400   open
+2027-01-09   2400   open
+2027-01-16   2400   open
+2027-01-23   2400   open
+2027-01-30   2400   open
+
+# February
+2027-02-06   2400   open
+2027-02-13   2400   open
+2027-02-20   2400   open
+2027-02-27   2400   open
+
+# March
+2027-03-06   2400   open
+2027-03-13   2400   open
+2027-03-20   2400   open
+2027-03-27   2400   open
+
+# April
+2027-04-03   3600   open
+2027-04-10   3600   open
+2027-04-17   3600   open
+2027-04-24   3600   open
+
+# May
+2027-05-01   3600   open
+2027-05-08   3600   open
+2027-05-15   3600   open
+2027-05-22   3600   open
+2027-05-29   3600   open
+
+# June
+2027-06-05   5000   open
+2027-06-12   5000   open
+2027-06-19   5000   open
+2027-06-26   5000   open
+
+# July
+2027-07-03   6400   open
+2027-07-10   6400   open
+2027-07-17   6400   open
+2027-07-24   6400   open
+2027-07-31   6400   open
+
+# August
+2027-08-07   8000   open
+2027-08-14   8000   open
+2027-08-21   8000   open
+2027-08-28   8000   open
+
+# September
+2027-09-04   5000   open
+2027-09-11   5000   open
+2027-09-18   5000   open
+2027-09-25   5000   open
+
+# October
+2027-10-02   3600   open
+2027-10-09   3600   open
+2027-10-16   3600   open
+2027-10-23   3600   open
+2027-10-30   3600   open
+
+# November
+2027-11-06   2400   open
+2027-11-13   2400   open
+2027-11-20   2400   open
+2027-11-27   2400   open
+
+# December
+2027-12-04   2400   open
+2027-12-11   2400   open
+2027-12-18   2400   open
+2027-12-25   2400   open
