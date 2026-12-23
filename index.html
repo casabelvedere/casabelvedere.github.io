@@ -408,6 +408,74 @@ em { font-style: italic; }
 	font-size: 1.2rem;
 }
 
+/* ---------- Weeks (availability) ---------- */
+
+.weeks { margin: 2.75rem 0 0; text-align: left; }
+.weeks h4 {
+	font-family: var(--serif);
+	font-style: italic;
+	font-weight: 500;
+	font-size: 1.1rem;
+	color: var(--clay-deep);
+	margin: 0 0 0.6rem;
+	padding-bottom: 0.4rem;
+	border-bottom: 1px solid var(--rule);
+}
+.weeks-intro { font-size: 0.95rem; color: var(--ink-soft); margin: 0 0 0.9rem; }
+.weeks-month {
+	display: grid;
+	grid-template-columns: 9.5rem 1fr;
+	gap: 0.5rem 1rem;
+	align-items: baseline;
+	padding: 0.85rem 0;
+	border-bottom: 1px solid var(--rule);
+}
+.weeks-month-name { font-family: var(--serif); font-style: italic; font-size: 1.2rem; }
+.weeks-month-price { display: block; font-family: var(--sans); font-style: normal; font-size: 0.8rem; color: var(--ink-muted); letter-spacing: 0.04em; }
+.weeks-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.wk {
+	font: inherit;
+	font-size: 0.9rem;
+	line-height: 1;
+	min-height: 2.75rem;
+	padding: 0 0.9rem;
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+	border: 1px solid var(--ink);
+	background: transparent;
+	color: var(--ink);
+	border-radius: 0;
+}
+button.wk { cursor: pointer; }
+button.wk[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (hover: hover) { button.wk:hover { background: var(--ink); color: var(--bg); } }
+button.wk:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+.wk.hold { border-style: dashed; border-color: var(--ink-muted); color: var(--ink-muted); }
+.wk.booked { border-color: var(--rule); color: var(--ink-muted); text-decoration: line-through; }
+.weeks-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--ink-muted); }
+.weeks-key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.weeks-key i { display: inline-block; width: 1.5rem; height: 0.9rem; border: 1px solid var(--ink); }
+.weeks-key i.hold { border-style: dashed; border-color: var(--ink-muted); }
+.weeks-key i.booked { border-color: var(--rule); background: linear-gradient(var(--ink-muted), var(--ink-muted)) center / 100% 1px no-repeat; }
+.weeks-pick {
+	margin: 1rem 0 1.1rem;
+	padding: 1.4rem 1.5rem 1.5rem;
+	background: var(--bg);
+	border: 1px solid var(--rule);
+}
+.weeks-pick-dates { font-family: var(--serif); font-size: 1.45rem; line-height: 1.25; margin: 0 0 0.3rem; }
+.weeks-pick-terms { font-size: 0.95rem; color: var(--ink-soft); margin: 0; }
+.weeks-pick .contact-links { justify-content: flex-start; margin-top: 1.2rem; }
+.weeks-pick-note { font-size: 0.85rem; font-style: italic; color: var(--ink-muted); margin: 1rem 0 0; }
+@media (max-width: 640px) {
+	.weeks-month { grid-template-columns: 1fr; }
+	.weeks-month-price { display: inline; margin-left: 0.6rem; }
+	.weeks-list { gap: 0.4rem; }
+	.wk { padding: 0 0.7rem; font-size: 0.85rem; }
+	.weeks-pick .contact-btn { width: 100%; text-align: center; }
+}
+
 /* ---------- Contact ---------- */
 
 .contact-links {
@@ -2150,6 +2218,10 @@ em { font-style: italic; }
 					<tr><td>Peak</td><td>August</td><td>&euro;8,000</td></tr>
 				</tbody>
 			</table>
+			<div class="weeks" id="weeks" data-src="availability.txt">
+				<h4>Disponibilit&agrave; &middot; Availability</h4>
+				<p class="weeks-intro">Write to us for dates &mdash; <a href="#contact">by email or WhatsApp</a>. August fills first.</p>
+			</div>
 			<div class="inc-grid">
 				<div class="yes">
 					<h4>Nel Prezzo &middot; Included</h4>
@@ -2267,6 +2339,152 @@ em { font-style: italic; }
 			}
 		}, { threshold: 0.2 });
 		for (var m = 0; m < films.length; m++) io.observe(films[m]);
+	})();
+
+	/* Availability: the weeks of the season, read from availability.txt.
+	   Each line of that file is: arrival Saturday, price in euros, status (open / hold / booked).
+	   If the file cannot be read, the plain "write to us" line above stays as it is. */
+	(function () {
+		var box = document.getElementById('weeks');
+		if (!box || !window.fetch) return;
+
+		var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+		var SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+		var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+		function el(tag, cls, text) {
+			var n = document.createElement(tag);
+			if (cls) n.className = cls;
+			if (text != null) n.appendChild(document.createTextNode(text));
+			return n;
+		}
+		function euros(n) { return '\u20AC' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+		function longDate(d) { return DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
+
+		function parse(text) {
+			var now = new Date();
+			var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+			var weeks = [], lines = text.split(/\r?\n/);
+			for (var i = 0; i < lines.length; i++) {
+				var parts = lines[i].replace(/#.*$/, '').trim().split(/\s+/);
+				var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(parts[0] || '');
+				if (!m) continue;
+				var from = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+				if (from.getUTCMonth() !== +m[2] - 1 || from.getUTCDate() !== +m[3]) continue;	/* not a real date */
+				if (from.getTime() < today) continue;
+				var price = /^\d+$/.test(parts[1] || '') ? +parts[1] : null;
+				var status = (parts[2] || '').toLowerCase();
+				if (status !== 'open' && status !== 'hold') status = 'booked';
+				if (price === null) status = status === 'open' ? 'booked' : status;
+				weeks.push({ from: from, to: new Date(from.getTime() + 7 * 864e5), price: price, status: status });
+			}
+			weeks.sort(function (a, b) { return a.from - b.from; });
+			return weeks;
+		}
+
+		function label(w) {
+			var a = w.from, b = w.to;
+			if (a.getUTCMonth() === b.getUTCMonth()) return a.getUTCDate() + ' \u2013 ' + b.getUTCDate();
+			return a.getUTCDate() + ' \u2013 ' + b.getUTCDate() + ' ' + SHORT[b.getUTCMonth()];
+		}
+		function sentence(w) { return longDate(w.from) + ' to ' + longDate(w.to) + ' ' + w.to.getUTCFullYear(); }
+
+		function render(weeks) {
+			if (!weeks.length) return;
+			var mail = document.querySelector('#contact a[href^="mailto:"]');
+			var wa = document.querySelector('#contact a[href*="wa.me/"]');
+			var address = mail ? mail.getAttribute('href').replace(/^mailto:/, '').split('?')[0] : '';
+			var waBase = wa ? wa.getAttribute('href').split('?')[0] : '';
+
+			var years = {}; for (var y = 0; y < weeks.length; y++) years[weeks[y].from.getUTCFullYear()] = 1;
+			var yearList = Object.keys(years);
+			var frag = document.createDocumentFragment();
+			frag.appendChild(el('h4', null, 'Disponibilit\u00E0 \u00B7 Availability'));
+			frag.appendChild(el('p', 'weeks-intro', yearList.join(' and ') + ', Saturday to Saturday. Choose a week to request it. From October to May we can also arrange shorter stays.'));
+
+			var key = el('p', 'weeks-key');
+			[['', 'Available'], ['hold', 'On hold'], ['booked', 'Booked']].forEach(function (k) {
+				var s = el('span'), i = el('i', k[0]);
+				i.setAttribute('aria-hidden', 'true');
+				s.appendChild(i); s.appendChild(document.createTextNode(k[1]));
+				key.appendChild(s);
+			});
+			frag.appendChild(key);
+
+			var pick = el('div', 'weeks-pick');
+			pick.setAttribute('aria-live', 'polite');
+			var pressed = null;
+
+			function choose(w, btn, monthRow) {
+				if (pressed) pressed.setAttribute('aria-pressed', 'false');
+				pressed = btn; btn.setAttribute('aria-pressed', 'true');
+				monthRow.parentNode.insertBefore(pick, monthRow.nextSibling);
+				var ask = 'I\u2019d like to request the week of ' + sentence(w) + ' (' + euros(w.price) + ' for the week).';
+				while (pick.firstChild) pick.removeChild(pick.firstChild);
+				pick.appendChild(el('p', 'weeks-pick-dates', longDate(w.from) + ' \u2013 ' + longDate(w.to) + ' ' + w.to.getUTCFullYear()));
+				pick.appendChild(el('p', 'weeks-pick-terms', 'Seven nights \u00B7 ' + euros(w.price) + ', everything included'));
+				var links = el('p', 'contact-links');
+				if (waBase) {
+					var a1 = el('a', 'contact-btn', 'Request on WhatsApp');
+					a1.href = waBase + '?text=' + encodeURIComponent('Ciao Aria Adriatica \u2014 ' + ask);
+					a1.target = '_blank'; a1.rel = 'noopener';
+					links.appendChild(a1);
+				}
+				if (address) {
+					var a2 = el('a', 'contact-btn ghost', 'Request by email');
+					a2.href = 'mailto:' + address + '?subject=' + encodeURIComponent('Week of ' + w.from.getUTCDate() + ' ' + MONTHS[w.from.getUTCMonth()] + ' ' + w.from.getUTCFullYear()) +
+						'&body=' + encodeURIComponent('Hello,\n\n' + ask + '\n\nWho is traveling:\n\nAnything we can arrange:\n');
+					links.appendChild(a2);
+				}
+				pick.appendChild(links);
+				pick.appendChild(el('p', 'weeks-pick-note', 'We answer ourselves. The week is yours once we confirm and the deposit is received.'));
+				var r = pick.getBoundingClientRect();
+				if (r.bottom > (window.innerHeight || document.documentElement.clientHeight) && pick.scrollIntoView) pick.scrollIntoView({ block: 'nearest' });
+			}
+
+			var row = null, rowKey = '', list = null, rowPrices = null, nameCell = null;
+			function closeRow() {
+				if (!row) return;
+				var same = rowPrices.every(function (p) { return p === rowPrices[0]; });
+				if (same && rowPrices[0] != null) nameCell.appendChild(el('span', 'weeks-month-price', euros(rowPrices[0]) + ' a week'));
+				frag.appendChild(row);
+			}
+			weeks.forEach(function (w) {
+				var key = w.from.getUTCFullYear() + '-' + w.from.getUTCMonth();
+				if (key !== rowKey) {
+					closeRow();
+					rowKey = key; rowPrices = [];
+					row = el('div', 'weeks-month');
+					nameCell = el('div', 'weeks-month-name', MONTHS[w.from.getUTCMonth()] + (yearList.length > 1 ? ' ' + w.from.getUTCFullYear() : ''));
+					list = el('div', 'weeks-list');
+					row.appendChild(nameCell); row.appendChild(list);
+				}
+				rowPrices.push(w.price);
+				var chip, monthRow = row;
+				if (w.status === 'open') {
+					chip = el('button', 'wk', label(w));
+					chip.type = 'button';
+					chip.setAttribute('aria-pressed', 'false');
+					chip.setAttribute('aria-label', sentence(w) + ', available, ' + euros(w.price));
+					chip.addEventListener('click', function () { choose(w, chip, monthRow); });
+				} else {
+					chip = el('span', 'wk ' + w.status, label(w));
+					chip.setAttribute('role', 'img');
+					chip.setAttribute('aria-label', sentence(w) + ', ' + (w.status === 'hold' ? 'on hold' : 'booked'));
+				}
+				list.appendChild(chip);
+			});
+			closeRow();
+
+
+			while (box.firstChild) box.removeChild(box.firstChild);
+			box.appendChild(frag);
+		}
+
+		fetch(box.getAttribute('data-src'), { cache: 'no-cache' })
+			.then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+			.then(function (t) { render(parse(t)); })
+			.catch(function () {});
 	})();
 	</script>
 </body>
