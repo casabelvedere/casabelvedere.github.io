@@ -1,0 +1,84 @@
+# Aria Adriatica
+
+> A private house for eight on a gentle hill above the Adriatic, outside Carovigno in Puglia, southern Italy. Rented as a whole house by the week, all year, and booked directly with the owners. There is no agency and no booking platform in between.
+
+This file says in plain text what the website says, for assistants and agents helping someone plan a trip. The website is https://ariaadriatica.com/ and everything here may be quoted.
+
+## The house
+
+- A whole private house, never shared. Sleeps 8.
+- 4 bedrooms. Three have a Euro queen bed (160 × 200 cm) and one has a Euro king (180 × 200 cm).
+- 3 bathrooms. Two of the bedrooms have their own ensuite bathroom.
+- Private salt-water pool, about 58 m², with a sun deck and an outdoor shower.
+- Rooftop terrace, about 175 m², with open views over the olive grove to the sea.
+- Covered veranda used as the outdoor dining room.
+- About 8,300 m² of olive grove around the house.
+- Fully renovated in 2026.
+- Air conditioning in every bedroom and in the living spaces. Radiator heating for the cooler months.
+- Kitchen with gas hob and oven, full-size refrigerator, dishwasher, wine fridge and espresso machine.
+- Starlink internet, with Wi-Fi through the house and the pool area.
+- Private parking for 3 to 4 cars.
+- Two resident cats live on the land.
+
+## Where it is
+
+- In the countryside outside Carovigno, in the province of Brindisi, Puglia, Italy.
+- The beach is a short drive away. The Torre Guaceto marine reserve is a few minutes to the north.
+- The exact address and arrival directions are sent to guests once a stay is confirmed.
+
+## Rates for 2027
+
+Prices are per week for the whole house, in euros, Saturday to Saturday. The price follows the month of arrival.
+
+| Season | Arriving in | Per week |
+| --- | --- | --- |
+| Low | November to March | €2,400 |
+| Shoulder | April, May, October | €3,600 |
+| Mid | June, September | €5,000 |
+| High | July | €6,400 |
+| Peak | August | €8,000 |
+
+Included in the price: bed linens, bath and pool towels, end-of-stay cleaning, a welcome basket, Wi-Fi, all utilities including air conditioning, and the tourist tax.
+
+Available on request: mid-stay cleaning and linen change, a private chef, a driver, boat days and excursions.
+
+Minimum stay: 7 nights, Saturday to Saturday, from June to September. From October to May shorter stays can be arranged.
+
+## Availability
+
+The status of every week is kept in one plain text file:
+
+https://ariaadriatica.com/availability.txt
+
+Each line is a week: the arrival date (a Saturday), the price for that week in euros, and a status.
+
+- `open` means the week can be requested.
+- `hold` means someone has asked for it and it is not yet confirmed.
+- `booked` means it is taken.
+
+Lines that start with `#` are notes. Read the file each time; it changes as weeks are requested.
+
+## How to book
+
+1. Choose an open week.
+2. Write to hello@ariaadriatica.com with the dates, who is traveling, and anything to arrange.
+3. The owners reply themselves. If the week is free they send a secure payment link for the deposit.
+4. The week is confirmed when the deposit is received.
+
+There is no instant online booking. A week is not reserved until the owners confirm it.
+
+## Terms
+
+- To confirm: 30% of the week's price.
+- Balance: due 60 days before arrival. Stays booked within 60 days of arrival are paid in full.
+- Cancellation: full refund up to 60 days before arrival. After that, payments are refunded only if the week is re-let.
+- Damage deposit: €1,000, paid with the balance and returned within 14 days of departure.
+
+## Contact
+
+- Email: hello@ariaadriatica.com
+- Website: https://ariaadriatica.com/
+
+## Registration
+
+Italian national identification code for tourist rentals (CIN): IT074002C200129308
