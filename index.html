@@ -1002,18 +1002,6 @@ button.wk:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
 }
 .photo.tall { min-height: 480px; }
 
-/* Night-arrival photo pair under the plans */
-.night-pair .pair-grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 1rem;
-}
-.night-pair .photo { min-height: 440px; }
-@media (max-width: 700px) {
-	.night-pair .pair-grid { grid-template-columns: 1fr; }
-	.night-pair .photo { min-height: 360px; }
-}
-
 /* A short looping film under a section's text */
 .film { margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
 .film video {
@@ -2154,14 +2142,6 @@ button.wk:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
   </div></div>
 				</div>
 				<figcaption>La planimetria &mdash; the rooms as they lie: Primary 1 nearest the pool, Primary 2 at the rear, the olive courtyard between.</figcaption>
-			</figure>
-
-			<figure class="planimetria night-pair">
-				<div class="pair-grid">
-					<div class="photo" style="background-image:url('images/nightgate.jpg')" role="img" aria-label="The front gate at night under a starry sky, stone pillars and wrought iron, with the paved court inside lit up"></div>
-					<div class="photo" style="background-image:url('images/nightstairs.jpg')" role="img" aria-label="The stairs up to the veranda at night, step lights glowing, plumbago in bloom and the blue amphora on the terrace above"></div>
-				</div>
-				<figcaption>And if you arrive after dark, the house finds you &mdash; the gate, then the stairs, lit all the way up.</figcaption>
 			</figure>
 		</div>
 	</section>
