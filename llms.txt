@@ -64,7 +64,7 @@ Lines that start with `#` are notes. Read the file each time; it changes as week
 ## How to book
 
 1. Choose an open week.
-2. Write to hello@ariaadriatica.com with the dates, who is traveling, and anything to arrange.
+2. Write to ciao@ariaadriatica.com with the dates, who is traveling, and anything to arrange.
 3. The owners reply themselves. If the week is free they send a secure payment link for the deposit.
 4. The week is confirmed when the deposit is received.
 
@@ -79,7 +79,7 @@ There is no instant online booking. A week is not reserved until the owners conf
 
 ## Contact
 
-- Email: hello@ariaadriatica.com
+- Email: ciao@ariaadriatica.com
 - Website: https://ariaadriatica.com/
 
 ## Registration
